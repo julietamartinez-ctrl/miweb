@@ -1,0 +1,23 @@
+La pandilla de Scooby doo es llamado para resolver un caso que ocurrió en el circo, ¿Podrán lograr descubrir quien es el asesino?
+
+Hecho por:
+Julieta Martínez y Victoria Guzzo
+
+¿De que trata?
+Es un juego de asesinato, misterio y policial. Ocurre un asesinato en una feria, donde mataron al payazo del circo, la policía decide llamar a la pandilla Scooby para que resuelvan el caso. Fred y Dafne llegan antes para averiguar que había pasado, al llegar el resto de los integrantes les cuentan lo ocurrido. La información que averiguaron, indica que el asesino se fue por el bosque. Entran en este y tienen que decidir para que lado ir, derecha o izquierda. Uno de esos caminos te lleva a lo profundo del bosque, donde se encuentran a una manda de lobos, su final.... la MUERTE. Mientras que el otro camino, los lleva a una cabaña, probablemente donde se esconde el asesino, pero para averiguarlo tendrán que entrar e inspeccionar el interior del escondite.
+
+¿Cómo lo hicimos?
+Usamos PRELOAD para poner las imágenes y CICLO FOR para los personajes que se tenían que mover. 
+También usamos FUNCIONES propias: para el momento de la historia, que personaje es el que esta hablando, para el color de fill, el color de stroke, para escribir la conversación, para dibujar la caja de texto, y dos funciones de reinicio, uno para reiniciar las imágenes y el otro para reiniciar las acciones y posiciones. Todas estas Funciones las pusimos en el DRAW usando If para que se ejecute las acciones que queríamos que ocurrieran en el juego y que programamos. Usamos MousePressed para que al apretar el inicio empezara el juego, para poder ver los créditos y para poder elegir el camino. Y para que se pueda escuchar la música, usamos KeyPressed.
+
+Mini juego
+Este mini juego sigue directo con uno de los finales del anterior juego. Dentro de la cabaña, tendrán que encontrar 3 objetos claves para determinar la opción correcta. Cada objeto tiene su respectiva pista, depende cuales encuentres te pueden guiar a dos finales diferentes.
+
+¿Cómo lo hicimos?
+Creamos tres Class para los objetos, el tiempo, las elecciones y juego.
+En objetos: creamos un dibujar() para poner las imágenes y posiciones de los objetos, además de usar if para que al presionar cada objeto aparezca su respectiva pista, usando también MousePressed para que aparezca la pista que diga true  y usando false para que no aparezcan las demás (prácticamente para que no se superpongan las pistas) y con mouseReleased (cuando deja de presionar un objeto) deje de aparecer la pista. También usamos en constructor this.pistaEncontradas y this.pistasYaApretadas para que al encontrar (presionar) 3 pistas, puedan aparecer las opciones.
+En tiempo: Usamos constructor para la X y la Y, y creamos un tempo() para que retroceda los 30 segundos que dura y a que velocidad. Y en el Draw usando if hicimos que cuando el tiempo se agotara, el jugador tenga que apretar la R para reiniciar el juego.  
+En elección: usamos constructor para hacer this.mostrar = false y this.respuesta = null, estas mismas están también en activar() pero cambiando el false por true. Después hicimos dibujar() para mostrar las opciones y sus finales, y mousePressed para que se pueda presionar. Y después pasa a los créditos.
+En juego: Pusimos en dibujar con If, else if y else el inicio para que el jugador presione y pueda comenzar el juego, también el tiempo y los créditos (además de poner elemento.dibujar/linterna y eleccion.dibujar para que aparezcan los objetos, la linterna y las opciones). Lo mismo pasa en mousePressed y mouseReleased, pusimos para que se pueda presionar para comenzar y llamamos a las clases. Y con keyPressed tocando la tecla espaciadora empieza a sonar la música y con la R se puede reiniciar el juego. 
+
+Julieta Martínez - pmiw - Facultad de Artes UNLP - 2026
