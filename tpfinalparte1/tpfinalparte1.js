@@ -233,14 +233,15 @@ function draw() {
     strokeWeight(3);
     fill(40, 20, 60, 230);
     rect(200, 100, 400, 250, 20);
-    noStroke();
-    fill(255);
-    textSize(22);
-    textAlign(CENTER);
-    text("¿A dónde quiere ir?", 400, 140);
-    textSize(20);
-    text("ir a la izquierda", 400, 200);
-    text("ir a la derecha", 400, 260);
+    noStroke();   
+ textAlign(CENTER);
+  escribirBloqueDeTexto(
+      [255],
+      22,
+      ["¿A dónde quiere ir?", 400, 140],
+      ["ir a la izquierda", 400, 200],
+      ["ir a la derecha", 400, 260]
+    );
     textAlign(LEFT);
   }
 
@@ -275,40 +276,45 @@ function draw() {
     rect(140, 150, 520, 130, 20);
 
     noStroke();
-    fill(255);
-    textSize(22);
     textAlign(CENTER);
 
     if (seleccion == "derecha") {
-      text("Final uno: llegaron a la guarida del asesino", 400, 220);
+      escribirBloqueDeTexto(
+        [255],
+        22,
+        ["Final uno: llegaron a la guarida del asesino", 400, 220],
+        ["Hacé clic para continuar", 400, 250]
+      );
     }
 
     if (seleccion == "izquierda") {
-      text("Final dos: se encontraron con lobos y murieron", 400, 220);
+       escribirBloqueDeTexto(
+        [255],
+        22,
+        ["Final dos: se encontraron con lobos y murieron", 400, 220],
+        ["Hacé clic para continuar", 400, 250]
+      );
     }
-
-    textSize(16);
-    text("Hacé clic para continuar", 400, 250);
+    
   }
 
   if (mostrarCreditos) {
     background(0);
-    fill(255);
     textAlign(CENTER);
-    textSize(32);
-    text("CRÉDITOS", 400, 150);
-
-    textSize(22);
-    text("Hecho por Julieta Martinez y Victoria Guzzo", 400, 220);
-    text("Comisión: 2", 400, 270);
-
+  
     stroke(255);
     strokeWeight(3);
     fill(40, 20, 60, 230);
     rect(275, 330, 250, 60, 15);
-
     noStroke();
-    fill(255);
+     escribirBloqueDeTexto(
+      [255],
+      30,
+      ["CRÉDITOS", 400, 150],
+      ["Hecho por Julieta Martinez y Victoria Guzzo", 400, 220],
+      ["Comisión: 2", 400, 270]
+    );
+    
     textSize(20);
     text("VOLVER AL INICIO", 400, 367);
   }
@@ -317,7 +323,16 @@ function draw() {
 }
 
 // funciones
+function escribirBloqueDeTexto(color, tamano, ...lineas) {
+  fill(...color);
+  textSize(tamano);
 
+  for (let i = 0; i < 3; i++) {
+    if (lineas[i]) {
+      text(lineas[i][0], lineas[i][1], lineas[i][2]);
+    }
+  }
+}
 
 function momentoEnLaHistoria() {
   if (frameHistoria == 0) {
